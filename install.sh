@@ -16,9 +16,17 @@ fi
 for file in applet.js metadata.json stylesheet.css editor.py store.py panel-notes-clean-symbolic.svg; do
     [[ -f "$source_dir/$file" ]] || { echo "Saknad installationsfil: $file" >&2; exit 1; }
 done
-mkdir -p -- "$target"
+# Keep backups outside cinnamon/applets: Cinnamon scans every directory there.
+backup_root="${XDG_DATA_HOME:-$HOME/.local/share}/panel-notes-applet-backups"
+mkdir -p -- "$target" "$backup_root"
+for previous in "$target".backup.*; do
+    [[ -d "$previous" && ! -L "$previous" ]] || continue
+    migrated="$(mktemp -d "$backup_root/legacy.XXXXXX")"
+    mv -- "$previous" "$migrated/"
+    echo "Flyttade gammal säkerhetskopia till $migrated"
+done
 if [[ -f "$target/metadata.json" ]]; then
-    backup="$(mktemp -d "${target}.backup.XXXXXX")"
+    backup="$(mktemp -d "$backup_root/panel-notes.XXXXXX")"
     cp -a -- "$target/." "$backup/"
     echo "Tidigare appletfiler sparade i $backup"
 fi
