@@ -35,5 +35,6 @@ for file in applet.js metadata.json stylesheet.css editor.py store.py panel-note
 done
 printf '\nInstallerad: Panelanteckningar\n'
 printf 'Högerklicka på Cinnamon-panelen → Applets → Panelanteckningar → Lägg till.\n'
-printf 'Vid uppdatering: ta bort appleten från panelen och lägg till den igen; logga ut/in vid behov.\n'
+printf 'Vid uppdatering: kör följande för att ladda om endast appleten:\n'
+printf 'gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method org.Cinnamon.ReloadXlet panel-notes@local APPLET\n'
 printf 'Dina anteckningar ligger separat och påverkas inte av installationen.\n'
