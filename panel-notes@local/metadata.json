@@ -1,0 +1,8 @@
+{
+  "uuid": "panel-notes@local",
+  "name": "Panelanteckningar",
+  "description": "Lokala anteckningar med direkt sökning och automatisk sparning i en GTK4-redigerare.",
+  "icon": "accessories-text-editor",
+  "version": "0.1.0",
+  "max-instances": 1
+}
