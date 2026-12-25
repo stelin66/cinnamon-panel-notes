@@ -19,7 +19,7 @@ class PanelNotes extends Applet.IconApplet {
         this._page = 0;
         this._removed = false;
         this._request = 0;
-        const iconPath = GLib.build_filenamev([metadata.path, "panel-notes-edit-symbolic.svg"]);
+        const iconPath = GLib.build_filenamev([metadata.path, "panel-notes-clean-symbolic.svg"]);
         if (GLib.file_test(iconPath, GLib.FileTest.EXISTS)) {
             this.set_applet_icon_symbolic_path(iconPath);
         } else {
