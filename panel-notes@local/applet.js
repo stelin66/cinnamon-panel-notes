@@ -19,7 +19,7 @@ class PanelNotes extends Applet.IconApplet {
         this._page = 0;
         this._removed = false;
         this._request = 0;
-        this.set_applet_icon_symbolic_name("document-edit-symbolic");
+        this.set_applet_icon_name("accessories-text-editor");
         this.set_applet_tooltip("Panelanteckningar");
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
@@ -34,7 +34,7 @@ class PanelNotes extends Applet.IconApplet {
         create.connect("activate", () => this._launch("new"));
         this.menu.addMenuItem(create);
 
-        const searchRow = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+        const searchRow = new PopupMenu.PopupBaseMenuItem({reactive: false, activate: false, hover: false});
         this._entry = new St.Entry({
             hint_text: "Skriv vad du söker…",
             style_class: "panel-notes-search",
@@ -134,7 +134,7 @@ class PanelNotes extends Applet.IconApplet {
             this._section.addMenuItem(item);
         }
         if (this._page > 0 || matches.length > (this._page + 1) * PAGE) {
-            const paging = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+            const paging = new PopupMenu.PopupBaseMenuItem({reactive: false, activate: false, hover: false});
             const controls = new St.BoxLayout({style_class: "panel-notes-pagination"});
             const makeButton = (label, delta, enabled) => {
                 const button = new St.Button({label, style_class: "panel-notes-more",
