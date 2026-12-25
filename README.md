@@ -1,19 +1,33 @@
 # Cinnamon Panel Notes (Panelanteckningar)
 
-**Version 0.1.0 – förhandsversion.** En fristående Cinnamon-applet med en kompakt panelmeny, sökning och egen GTK4-redigerare. Avsedd för Linux Mint Cinnamon (även Wayland), men ännu inte testad i en verklig Mint 27/Wayland-session.
+**Version 0.1.1.** En fristående Cinnamon-applet med en kompakt panelmeny, sökning och egen GTK4-redigerare. Avsedd för Linux Mint Cinnamon, inklusive Wayland. Panelmeny, Gnote-import och anteckningsfunktioner har bekräftats fungera i en användares Cinnamon 6.8.7/Wayland-session.
 
 Ingen Gnote, Tomboy, Sticky eller Xed behövs.
 
 ## Installera
 
 ```bash
-sudo apt install python3 python3-gi gir1.2-gtk-4.0
+sudo apt install git python3 python3-gi gir1.2-gtk-4.0
 git clone https://github.com/stelin66/cinnamon-panel-notes.git
 cd cinnamon-panel-notes
 bash install.sh
 ```
 
 Högerklicka i Cinnamon-panelen → **Applets/Panelprogram** → **Panelanteckningar** → **Lägg till**. Logga ut/in vid behov (använd inte Alt+F2/r i Wayland-session).
+
+## Uppdatera
+
+I den klonade projektmappen:
+
+```bash
+git pull
+bash install.sh
+gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon --method org.Cinnamon.ReloadXlet panel-notes@local APPLET
+```
+
+Omladdningen gäller bara Panelanteckningar, inte hela Cinnamon. Installationen sparar appletkopior i `~/.local/share/panel-notes-applet-backups/` och flyttar äldre dubbletter dit automatiskt. Dina anteckningar påverkas inte. Stäng och öppna Panelprogram om listan fortfarande visar tidigare kopior.
+
+Se [CHANGELOG.md](CHANGELOG.md) för versionshistorik.
 
 ## Funktioner
 
@@ -39,7 +53,7 @@ node --check panel-notes@local/applet.js
 bash -n install.sh uninstall.sh
 ```
 
-Lagringen/importen har fem enhetstester. Visuellt Cinnamon-stöd, Wayland-fönsteraktivering och panelmenyn behöver verklig testning. Vid fel kan du köra:
+Lagringen/importen har fem enhetstester. En användare har verifierat panelmenyn, importen och anteckningsfunktionerna på Cinnamon 6.8.7 med Wayland. Andra Cinnamon-versioner och skrivbordsteman är inte systematiskt testade. Vid fel kan du köra:
 
 ```bash
 /usr/bin/python3 ~/.local/share/cinnamon/applets/panel-notes@local/editor.py new
