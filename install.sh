@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+source_dir="$PWD/panel-notes@local"
+target="${XDG_DATA_HOME:-$HOME/.local/share}/cinnamon/applets/panel-notes@local"
+
+if [[ $EUID -eq 0 ]]; then
+    echo "Kör som vanlig användare, inte med sudo." >&2
+    exit 1
+fi
+if ! /usr/bin/python3 -c 'import gi; gi.require_version("Gtk", "4.0"); from gi.repository import Gtk' 2>/dev/null; then
+    echo "GTK4/PyGObject saknas. Kör först:"
+    echo "  sudo apt install python3 python3-gi gir1.2-gtk-4.0"
+    exit 1
+fi
+for file in applet.js metadata.json stylesheet.css editor.py store.py; do
+    [[ -f "$source_dir/$file" ]] || { echo "Saknad installationsfil: $file" >&2; exit 1; }
+done
+mkdir -p -- "$target"
+if [[ -f "$target/metadata.json" ]]; then
+    backup="$(mktemp -d "${target}.backup.XXXXXX")"
+    cp -a -- "$target/." "$backup/"
+    echo "Tidigare appletfiler sparade i $backup"
+fi
+for file in applet.js metadata.json stylesheet.css editor.py store.py; do
+    install -m 0644 -- "$source_dir/$file" "$target/$file"
+done
+printf '\nInstallerad: Panelanteckningar\n'
+printf 'Högerklicka på Cinnamon-panelen → Applets → Panelanteckningar → Lägg till.\n'
+printf 'Vid uppdatering: ta bort appleten från panelen och lägg till den igen; logga ut/in vid behov.\n'
+printf 'Dina anteckningar ligger separat och påverkas inte av installationen.\n'
