@@ -19,7 +19,12 @@ class PanelNotes extends Applet.IconApplet {
         this._page = 0;
         this._removed = false;
         this._request = 0;
-        this.set_applet_icon_name("accessories-text-editor");
+        const iconPath = GLib.build_filenamev([metadata.path, "panel-notes-symbolic.svg"]);
+        if (GLib.file_test(iconPath, GLib.FileTest.EXISTS)) {
+            this.set_applet_icon_symbolic_path(iconPath);
+        } else {
+            this.set_applet_icon_symbolic_name("document-edit-symbolic");
+        }
         this.set_applet_tooltip("Panelanteckningar");
 
         this.menuManager = new PopupMenu.PopupMenuManager(this);
