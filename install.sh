@@ -13,7 +13,7 @@ if ! /usr/bin/python3 -c 'import gi; gi.require_version("Gtk", "4.0"); from gi.r
     echo "  sudo apt install python3 python3-gi gir1.2-gtk-4.0"
     exit 1
 fi
-for file in applet.js metadata.json stylesheet.css editor.py store.py panel-notes-symbolic.svg; do
+for file in applet.js metadata.json stylesheet.css editor.py store.py panel-notes-edit-symbolic.svg; do
     [[ -f "$source_dir/$file" ]] || { echo "Saknad installationsfil: $file" >&2; exit 1; }
 done
 mkdir -p -- "$target"
@@ -22,7 +22,7 @@ if [[ -f "$target/metadata.json" ]]; then
     cp -a -- "$target/." "$backup/"
     echo "Tidigare appletfiler sparade i $backup"
 fi
-for file in applet.js metadata.json stylesheet.css editor.py store.py panel-notes-symbolic.svg; do
+for file in applet.js metadata.json stylesheet.css editor.py store.py panel-notes-edit-symbolic.svg; do
     install -m 0644 -- "$source_dir/$file" "$target/$file"
 done
 printf '\nInstallerad: Panelanteckningar\n'
